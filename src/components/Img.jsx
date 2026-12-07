@@ -8,8 +8,8 @@ import { IMAGES, sources, remoteUrl } from "../data/images.js";
 export default function Img({ k, alt, className = "", style, eager = false, sizes, ...rest }) {
   // Retina laptops get the 2400px file (sharp, fast to decode); only big 4K-class screens pull the 3840px original.
   sizes = sizes || (className.includes("par-img")
-    ? "(max-width: 900px) 100vw, (min-width: 2600px) 50vw, min(50vw, 800px)"
-    : "(min-width: 2600px) 100vw, min(100vw, 1250px)");
+    ? "(max-width: 900px) 100vw, 60vw"
+    : "100vw");
   const ref = useRef(null);
   const [on, setOn] = useState(eager);
   const [fallback, setFallback] = useState(false);

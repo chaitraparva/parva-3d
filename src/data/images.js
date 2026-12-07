@@ -34,7 +34,7 @@ export const LOCAL = new Set(["acubehq","aerial","aeth_club","aeth_cowork","aeth
 export function sources(key) {
   return {
     src: `/img/${key}-1600.jpg`,
-    srcSet: `/img/${key}-800.jpg 800w, /img/${key}-1600.jpg 1600w, /img/${key}-2400.jpg 2400w`,
+    srcSet: `/img/${key}-800.jpg 800w, /img/${key}-1600.jpg 1600w, /img/${key}-2400.jpg 2400w, /img/${key}-3840.jpg 3840w`,
   };
 }
 export const remoteUrl = (key) => `/img/${key}-2400.jpg`;
