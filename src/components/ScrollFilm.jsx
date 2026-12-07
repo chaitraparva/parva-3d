@@ -33,7 +33,8 @@ const ScrollFilm = forwardRef(function ScrollFilm({ manifest, className = "" }, 
     const net = navigator.connection || {};
     const slow = net.saveData || (net.downlink && net.downlink < 6) || /2g|3g/.test(net.effectiveType || "");
     const small = Math.min(innerWidth, innerHeight) < 700 || innerWidth < 900;
-    const vsrc = (!slow && !small && video["1080"]) || video["720"] || video["1080"];
+    const big = Math.max(screen.width, screen.height) * (devicePixelRatio || 1) >= 3000 && innerWidth >= 1400;
+    const vsrc = (!slow && big && video["2160"]) || (!slow && !small && video["1080"]) || video["720"] || video["1080"];
     const v = document.createElement("video");
     let vOK = false;
     if (vsrc) {

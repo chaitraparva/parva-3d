@@ -1,3 +1,4 @@
 _to_delete/
 dist/
 .DS_Store
+tools/
