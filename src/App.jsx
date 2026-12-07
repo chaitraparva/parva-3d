@@ -2,13 +2,12 @@ import { useEffect, useRef, useState } from "react";
 import { useGSAP } from "@gsap/react";
 import { gsap, ScrollTrigger, startSmoothScroll } from "./lib/smooth.js";
 import Loader from "./components/Loader.jsx";
-import { Nav, Progress, Cursor, Grain, Marquee, Chapter, FlowStack, useFontsRefresh } from "./components/Chrome.jsx";
+import { Nav, Progress, Cursor, Grain, Marquee, Chapter, FlowStack, Bleeds, useFontsRefresh } from "./components/Chrome.jsx";
 import Rise from "./sections/Rise.jsx";
-import Arrival from "./sections/Arrival.jsx";
 import StepInside from "./sections/StepInside.jsx";
 import { Above, Generation } from "./sections/Lifestyle.jsx";
 import { Amenities, Day } from "./sections/Story.jsx";
-import { Kitchen, Reach, Tour, Finale, Contact } from "./sections/Final.jsx";
+import { Kitchen, Reach, Tour, Plans, Developer, Finale, Contact } from "./sections/Final.jsx";
 
 export default function App() {
   const [loading, setLoading] = useState(true);
@@ -41,6 +40,15 @@ export default function App() {
       gsap.fromTo(el, { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.6, ease: "expo.out", scrollTrigger: { trigger: el, start: "top 92%" } }));
     q(".par-img").forEach((img) =>
       gsap.fromTo(img, { scale: 1.22 }, { scale: 1.02, ease: "none", scrollTrigger: { trigger: img.parentElement, start: "top bottom", end: "bottom top", scrub: true } }));
+    // living photos: every still on the page slowly pushes in and drifts as you scroll past it,
+    // so nothing ever sits dead still (scenes with their own choreography are left alone)
+    q(".media > .img").forEach((img) => {
+      if (img.closest(".rise, .step, .am, .finale, .above, .arch, .par, .expander, .room-viewer") || img.classList.contains("par-img")) return;
+      const box = img.parentElement;
+      const dir = Math.random() > 0.5 ? 1 : -1;
+      gsap.fromTo(img, { scale: 1.16, xPercent: -2.5 * dir, yPercent: -3 }, { scale: 1.02, xPercent: 2.5 * dir, yPercent: 3, ease: "none",
+        scrollTrigger: { trigger: box, start: "top bottom", end: "bottom top", scrub: 0.8 } });
+    });
     q(".par[data-speed]").forEach((el) =>
       gsap.to(el, { yPercent: () => +el.dataset.speed * -100, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true, invalidateOnRefresh: true } }));
   }, { scope: main });
@@ -53,6 +61,7 @@ export default function App() {
       <Nav />
       <Progress />
       
+      <Bleeds />
       <main ref={main}>
         <Rise ready={ready} />
         <StepInside />
@@ -63,6 +72,8 @@ export default function App() {
         <Day />
         <Generation />
         <Reach />
+        <Plans />
+        <Developer />
         <Finale />
         <Contact />
       </main>

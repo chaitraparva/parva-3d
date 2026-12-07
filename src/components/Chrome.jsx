@@ -4,12 +4,14 @@ import { gsap, ScrollTrigger, scrollToTarget, lockScroll } from "../lib/smooth.j
 import Img from "./Img.jsx";
 
 const LINKS = [
-  ["#residences", "Residences", "Eleven floors, one rooftop", "residence"],
-  ["#interiors", "Interiors", "Stone, oak and evening light", "living"],
-  ["#amenities", "Amenities", "A dozen reasons to stay in", "pool"],
-  ["#life", "A day at Parva", "Morning coffee to the last light", "terrace"],
-  ["#location", "Location", "The city, on your terms", "aerial"],
-  ["#contact", "Enquire", "Private viewings by appointment", "arrive1"],
+  ["#residences", "The tower", "92 floors, 12 tiers — pick yours", "towerdusk"],
+  ["#interiors", "Interiors", "Marble, timber and the skyline", "living"],
+  ["#homes", "Homes", "1 – 5 BR, duplexes and sky villas", "dining"],
+  ["#amenities", "Amenities", "Five worlds in the sky", "serena_deck"],
+  ["#life", "A day at Avior", "Surf at six, dinner at ninety", "zanzadine"],
+  ["#location", "Location", "Sheikh Zayed Road", "szrnight"],
+  ["#payment", "Payment plans", "60/40 or 80/20", "balcony"],
+  ["#contact", "Enquire", "Private presentations by appointment", "poolburj"],
 ];
 
 export function Nav() {
@@ -18,9 +20,9 @@ export function Nav() {
   return (
     <>
       <nav className="nav">
-        <a href="#top" className="logo" onClick={(e) => go(e, "#top")}>Parvā<small>Residences · Dubai</small></a>
+        <a href="#top" className="logo" onClick={(e) => go(e, "#top")}><span className="star">✦</span>Avior<small>by ACUBE · Dubai</small></a>
         <div className="right">
-          <a href="#contact" className="pill magnetic" onClick={(e) => go(e, "#contact")}>Book a viewing <span>→</span></a>
+          <a href="#contact" className="pill magnetic" onClick={(e) => go(e, "#contact")}>Enquire <span>→</span></a>
           <button className="menu-btn magnetic" onClick={() => setOpen(true)} aria-label="Open menu"><i /><i /><span>Menu</span></button>
         </div>
       </nav>
@@ -65,8 +67,8 @@ function Menu({ open, onClose, go }) {
         {LINKS.map(([, , , img], i) => <div key={i} className={`media ${hover === i ? "on" : ""}`}><Img k={img} sizes="40vw" /></div>)}
       </div>
       <div className="m-foot">
-        <span>Parva Realty · Dubai</span>
-        <span>+971 00 000 0000 · sales@parvarealty.ae</span>
+        <span>ACUBE Developments · Dubai</span>
+        <span>800 2283 · sales@acube.ae</span>
         <span>Instagram · LinkedIn</span>
       </div>
     </div>
@@ -223,6 +225,56 @@ export function FlowStack() {
       ScrollTrigger.refresh();
     }, 900);
     return () => { clearTimeout(t); sts.forEach((s) => s.kill()); card.remove(); };
+  }, []);
+  return null;
+}
+
+// Seamless edges: wherever two neighbouring sections have very different colours (a dark photo scene
+// next to a cream section), the upper one melts into the lower one's colour instead of meeting it at a
+// hard line. Pinned scenes melt over their last stretch of scroll; normal sections get a soft gradient.
+// This only ever ADDS a gradient — it never hides a section, so nothing can get stuck dark.
+export function Bleeds() {
+  useEffect(() => {
+    let sts = [], added = [];
+    const t = setTimeout(() => {
+      const main = document.querySelector("main");
+      const items = [...main.children].map((c) => ({ box: c, el: c.classList.contains("pin-spacer") ? c.firstElementChild : c }));
+      const rgb = (el) => {
+        let e = el;
+        while (e) { const m = getComputedStyle(e).backgroundColor.match(/[\d.]+/g); if (m && !(m[3] !== undefined && +m[3] === 0)) return m.slice(0, 3).map(Number); e = e.parentElement; }
+        return [242, 237, 228];
+      };
+      const lum = (c) => (0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]) / 255;
+      const isPhoto = (el) => !!el.querySelector(":scope > .fill.media, :scope > .media.fill, :scope > canvas, :scope > .zoomwrap, :scope > .stack");
+      const tone = (el) => (isPhoto(el) ? 0.25 : lum(rgb(el)));
+      const toneEnd = (el) => (el.classList.contains("day") ? 0.1 : tone(el));     // Day ends at night
+      const NIGHT = "rgb(17,22,46)";
+      const add = (el, css) => {
+        if (getComputedStyle(el).position === "static") el.style.position = "relative";
+        const d = document.createElement("div"); d.className = "bleed"; d.style.cssText = "position:absolute;left:0;right:0;pointer-events:none;z-index:6;" + css;
+        el.appendChild(d); added.push(d); return d;
+      };
+      for (let i = 0; i < items.length - 1; i++) {
+        const up = items[i], lo = items[i + 1];
+        if (up.el.offsetHeight < innerHeight * 0.8 || lo.el.offsetHeight < innerHeight * 0.8) continue;   // thin strips keep their own edges
+        if (Math.abs(toneEnd(up.el) - tone(lo.el)) < 0.3) continue;      // similar colours: nothing to hide
+        const lc = `rgb(${rgb(lo.el).join(",")})`, uc = `rgb(${rgb(up.el).join(",")})`;
+        if (toneEnd(up.el) < tone(lo.el)) {
+          // dark → light: the dark scene melts into the light colour (like walking out into daylight)
+          if (up.box.classList.contains("pin-spacer")) {
+            const d = add(up.el, `inset:0;background:${lc};opacity:0;`);
+            sts.push(ScrollTrigger.create({ trigger: up.box, start: "bottom 165%", end: "bottom bottom", scrub: true, onUpdate: (s) => { d.style.opacity = s.progress.toFixed(3); } }));
+          } else add(up.el, `bottom:0;height:38vh;background:linear-gradient(180deg, rgba(0,0,0,0), ${lc});`);
+        } else {
+          // light → dark: the light section stays clean; the dark one rises out of the light colour
+          const d = add(lo.el, `top:0;height:34vh;background:linear-gradient(0deg, rgba(0,0,0,0), ${uc});`);
+          if (lo.box.classList.contains("pin-spacer"))   // pinned scene: let the haze lift as it settles
+            sts.push(ScrollTrigger.create({ trigger: lo.box, start: "top 60%", end: "top top", scrub: true, onUpdate: (s) => { d.style.opacity = (1 - s.progress).toFixed(3); } }));
+        }
+      }
+      ScrollTrigger.refresh();
+    }, 1000);
+    return () => { clearTimeout(t); sts.forEach((x) => x.kill()); added.forEach((d) => d.remove()); };
   }, []);
   return null;
 }

@@ -26,7 +26,7 @@ export function Amenities() {
   }, { scope: root });
   const a = AMENITIES[on];
   return (
-    <section className="am pin" id="amenities" ref={root} data-chapter="04|Amenities">
+    <section className="am pin" id="amenities" ref={root} data-chapter="05|Amenities">
       <div className="stack">
         {AMENITIES.map((x, i) => (
           <div key={x.name} className={`slide ${i === on ? "on" : ""} ${i < on ? "past" : ""}`}><Img k={x.img} /></div>
@@ -34,8 +34,8 @@ export function Amenities() {
       </div>
       <div className="fill shade" />
       <div className="head">
-        <div className="eyebrow">04 — Amenities</div>
-        <h2><Chars text={"A dozen reasons"} /> <span className="it"><Chars text={"to stay in."} /></span></h2>
+        <div className="eyebrow">05 — Five amenity worlds</div>
+        <h2><Chars text={"A city of its own,"} /> <span className="it"><Chars text={"stacked in the sky."} /></span></h2>
       </div>
       <div className="now" key={on}>
         <div className="count"><b>{String(on + 1).padStart(2, "0")}</b><span>/ {AMENITIES.length}</span></div>
@@ -54,7 +54,7 @@ export function Amenities() {
   );
 }
 
-// 05 — A day at Parva. Horizontal: morning to night, the page itself gets darker as the day goes.
+// 05 — A day at Avior. Horizontal: morning to night, the page itself gets darker as the day goes.
 export function Day() {
   const root = useRef(null);
   useGSAP(() => {
@@ -93,7 +93,7 @@ export function Day() {
     });
   }, { scope: root });
   return (
-    <section className="day pin" id="life" ref={root} data-chapter="05|A day at Parva">
+    <section className="day pin" id="life" ref={root} data-chapter="06|A day at Avior">
       <div className="arc">
         <svg viewBox="0 0 1000 120" preserveAspectRatio="none"><path d="M0,118 Q500,-60 1000,118" /></svg>
         <div className="sun" />
@@ -101,9 +101,9 @@ export function Day() {
       </div>
       <div className="track">
         <div className="panel intro">
-          <div className="eyebrow">05 — A day at Parva</div>
-          <h2><Chars text={"Every day,"} /><br /><span className="it"><Chars text={"a small celebration."} /></span></h2>
-          <p>From first coffee to the last light on the terrace. Scroll through a day in the building.</p>
+          <div className="eyebrow">06 — A day at Avior</div>
+          <h2><Chars text={"Surf at six,"} /><br /><span className="it"><Chars text={"dinner at ninety."} /></span></h2>
+          <p>From the first wave on Level 28 to dinner at the crown. Scroll through a day in the tower.</p>
         </div>
         {DAY.map((d, i) => (
           <div className={`panel ${i % 2 ? "lo" : "hi"}`} key={d.time}>
@@ -115,7 +115,7 @@ export function Day() {
             </div>
           </div>
         ))}
-        <div className="panel outro"><h2><span className="it">Goodnight,</span><br />Parva.</h2></div>
+        <div className="panel outro"><h2><span className="it">Goodnight,</span><br />Avior.</h2></div>
       </div>
     </section>
   );

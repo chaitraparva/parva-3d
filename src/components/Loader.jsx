@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "../lib/smooth.js";
 
-// Parva monogram: a gold capsule draws itself, the "P" fades up inside, counter runs, then curtain lifts.
+// Avior monogram: a gold capsule draws itself, the star fades up inside, counter runs, then curtain lifts.
 export default function Loader({ onDone }) {
   const root = useRef(null);
   const [count, setCount] = useState(0);
@@ -29,12 +29,12 @@ export default function Loader({ onDone }) {
       <div className="inner">
         <svg viewBox="0 0 120 200" className="mono-svg">
           <rect className="ring" x="2" y="2" width="116" height="196" rx="58" fill="none" stroke="#c8a46a" strokeWidth="1.2" />
-          <text className="mono" x="60" y="122" textAnchor="middle" fontFamily="Bodoni Moda, serif" fontStyle="italic" fontSize="86" fill="#efe9df">P</text>
+          <path className="mono" d="M60 52 C63 86 74 97 108 100 C74 103 63 114 60 148 C57 114 46 103 12 100 C46 97 57 86 60 52 Z" fill="#e2c99a" />
         </svg>
-        <div className="lname"><span>Parva Residences</span><span className="lsub">Dubai · by Parva Realty</span></div>
+        <div className="lname"><span>Avior</span><span className="lsub">Sheikh Zayed Road · by ACUBE</span></div>
       </div>
       <div className="lcount">{String(count).padStart(3, "0")}</div>
-      <div className="lsound">Live in celebration</div>
+      <div className="lsound">Live on a star</div>
     </div>
   );
 }

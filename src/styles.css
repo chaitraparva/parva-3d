@@ -1,11 +1,11 @@
 /* =========================================================
-   PARVA RESIDENCE — global styles
+   AVIOR — global styles
    Fluid root: 16px @1920, 32px @3840 (4K). Everything uses rem.
    ========================================================= */
 :root {
   --ink: #0b0b0a; --ink2: #121312; --night: #0a0d12;
   --paper: #f4f1ec; --cream: #ebe6dd; --stone: #8a8378; --muted: #6f695f;
-  --green: #1c2a22; --green2: #233329; --gold: #c3a06a;
+  --green: #2a1e17; --green2: #33251c; --gold: #c3a06a;
   --line-d: rgba(255,255,255,.14); --line-l: rgba(0,0,0,.12);
   --serif: "Instrument Serif", "Times New Roman", serif;
   --sans: "Inter", system-ui, sans-serif;
@@ -416,7 +416,7 @@ section { position: relative; }
 .unit-modal { background: radial-gradient(ellipse at 70% 45%, #2a2723 0%, #0f0e0d 65%); }
 
 /* =========================================================
-   PARVA IDENTITY — editorial Bodoni, champagne gold, capsules
+   AVIOR IDENTITY — editorial Bodoni, chocolate, cream & gold
    ========================================================= */
 :root {
   --serif: "Bodoni Moda", "Didot", "Times New Roman", serif;
@@ -484,7 +484,8 @@ body { background: var(--ink); }
 .loader .lcount, .loader .lsound { color: var(--gold); opacity: .8; }
 
 /* capsules replace arches */
-.arch, .step .expander { border-radius: 999px !important; }
+.arch { border-radius: 999px !important; }
+.step .expander { border-radius: 0 !important; visibility: hidden; }
 .step .row { bottom: 5rem; }
 .ed .arch-img { border-radius: 999px !important; }
 .archwrap figcaption { font-style: italic; }
@@ -517,10 +518,10 @@ body { background: var(--ink); }
 .pill:hover { background: var(--gold); border-color: var(--gold); color: #17130d; }
 .progress i { background: var(--gold); }
 ::selection { background: var(--gold); color: #000; }
-.finale { background: #10140f; }
+.finale { background: #1a120d; }
 .finale .word { font-style: italic; letter-spacing: -.04em; text-transform: none; }
 .finale .tagline { font-style: normal; color: var(--gold-2); }
-.home, .band { background: #141a14; }
+.home, section.band { background: #22180f; }
 .why .stats b, .band b { font-style: italic; color: var(--gold-2); }
 .reach li b, .ways li { font-family: var(--serif); }
 .ways li.on { font-style: italic; }
@@ -807,7 +808,7 @@ html, body { overflow-x: clip; }
 .am .bar { position: absolute; left: 4rem; right: 4rem; bottom: 2.4rem; height: 1px; background: rgba(255,255,255,.2); z-index: 2; }
 .am .bar i { position: absolute; inset: 0; background: #f1dcb1; transform-origin: left; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
 
-/* =================== 05 · A DAY AT PARVA (horizontal) =================== */
+/* =================== 05 · A DAY AT AVIOR (horizontal) =================== */
 .day { position: relative; height: 100vh; overflow: hidden; background: #f2ebe0; color: #1a1916; }
 .day .track { position: absolute; left: 0; top: 0; bottom: 0; display: flex; align-items: center; will-change: transform; padding-right: 10vw; }
 .day .panel { flex: none; height: 100%; position: relative; display: flex; align-items: center; }
@@ -920,4 +921,94 @@ html, body { overflow-x: clip; }
   .rise .c-gate, .rise .c-lobby, .rise .c-home { left: 2rem; right: 2rem; bottom: 4rem; top: auto; text-align: left; }
   .rise .c-lobby p { margin-left: 0; }
   .rise .c-gate h2, .rise .c-lobby h2, .rise .c-home h2 { font-size: 4.6rem; }
+}
+/* residence film: a real full-screen scene on phones while it plays */
+@media (max-width: 900px) {
+  .tour { padding: 0; height: 100vh; height: 100svh; display: flex; flex-direction: column; }
+  .tour .player { flex: 1; aspect-ratio: auto; border-radius: 0; }
+  .tour .player .planwrap svg { width: 200%; height: 200%; }
+  .tour > .eyebrow, .tour > h3 { position: absolute; left: 1.4rem; z-index: 5; pointer-events: none; }
+  .tour > .eyebrow { top: 6.2rem; margin-top: 0 !important; }
+  .tour > h3 { top: 7.4rem; margin-top: 0; font-size: 2.8rem; text-shadow: 0 .2rem 1.6rem rgba(0,0,0,.4); }
+  .tour .player .lbl { top: auto; bottom: 5.4rem; }
+}
+
+/* =================== AVIOR additions =================== */
+.logo .star { font-style: normal; color: var(--gold); font-size: .9em; margin-right: .35rem; vertical-align: .05em; }
+/* tier bands on the film */
+.rise .band { fill: var(--c, #f1dcb1); fill-opacity: .28; stroke: #f6e7c6; }
+.rise .band.k-amenity { stroke-dasharray: 3 3; }
+.rise .band.on { opacity: 1; fill-opacity: .42; }
+.rise .rail button.k-amenity span { font-style: italic; }
+.rise .rail button span { white-space: nowrap; }
+/* tier view */
+.tier-view { grid-template-columns: 24rem 1fr 1.2rem; align-items: stretch; overflow: hidden; }
+.tier-view .fv-num { font-size: 4.2rem; line-height: .95; }
+.tier-view .tv-line { font-size: .92rem; line-height: 1.7; opacity: .82; max-width: 22rem; }
+.tier-view .tv-list { list-style: none; margin-top: 1.4rem; display: grid; gap: .55rem; font-size: .62rem; letter-spacing: .22em; text-transform: uppercase; }
+.tier-view .tv-list li::before { content: "✦"; color: var(--gold); margin-right: .7rem; }
+.tier-view .tv-main { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1.2rem; align-content: start; overflow-y: auto; padding-right: .4rem; max-height: calc(100vh - 10rem); scrollbar-width: thin; }
+.tier-view.k-amenity .tv-main, .tier-view.k-base .tv-main { display: block; }
+.tv-plan { text-align: left; background: #f3eee6; color: #1a1916; border-radius: .3rem; overflow: hidden; transition: transform .5s var(--ease, ease), box-shadow .5s; }
+.tv-plan:hover { transform: translateY(-.4rem); box-shadow: 0 1.4rem 3rem rgba(0,0,0,.45); }
+.tv-plan .pic { display: block; aspect-ratio: 1.3; background: #fff; padding: .8rem; }
+.tv-plan .pic img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.tv-plan .meta { display: flex; flex-direction: column; gap: .3rem; padding: .9rem 1rem 1.1rem; border-top: 1px solid #e2dbcf; }
+.tv-plan .meta b { font-family: var(--serif); font-weight: 400; font-size: 1.4rem; }
+.tv-plan .meta em { font-style: normal; font-size: .56rem; letter-spacing: .22em; text-transform: uppercase; color: #8a7a62; }
+.tv-gal { display: grid; gap: .8rem; height: 100%; }
+.tv-hero { position: relative; aspect-ratio: 16 / 9; border-radius: .3rem; overflow: hidden; }
+.tv-thumbs { display: flex; gap: .6rem; overflow-x: auto; scrollbar-width: none; }
+.tv-thumbs button { position: relative; flex: 0 0 8.5rem; aspect-ratio: 16 / 10; border-radius: .2rem; overflow: hidden; opacity: .5; transition: opacity .3s; outline: 1px solid transparent; }
+.tv-thumbs button.on, .tv-thumbs button:hover { opacity: 1; outline-color: var(--gold); }
+.tv-thumbs .img, .tv-hero .img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.floor-view .fv-mini button { background: color-mix(in srgb, var(--c, #fff) 35%, transparent); height: 1.2rem; border-radius: 2px; }
+.floor-view .fv-mini button.on { background: var(--c, var(--gold)); }
+/* real floor plan sheet in the unit modal */
+.unit-modal .plan-sheet { width: min(100%, 64rem); background: #fff; border-radius: .3rem; padding: 1.6rem; box-shadow: 0 3rem 6rem rgba(0,0,0,.5); }
+.unit-modal .plan-sheet img { width: 100%; max-height: 72vh; object-fit: contain; display: block; }
+.unit-modal .plan-sheet .tag { margin-top: .8rem; font-size: .55rem; letter-spacing: .24em; text-transform: uppercase; color: #8a7a62; }
+/* configurations */
+.tour .player .planwrap.on { opacity: 1; background: #f3eee6; perspective: 80rem; }
+.tour .player .plimg { position: absolute; inset: 6% 18%; width: 64%; height: 88%; object-fit: contain; }
+.tour .player .lbl, .tour .player .sub, .tour .player .bar { color: #2a1e17; }
+.tour .player .bar i { background: rgba(42,30,23,.2); } .tour .player .bar i b { background: var(--gold); }
+.tour .player .lbl { font-family: var(--serif); font-size: 2.2rem; letter-spacing: 0; text-transform: none; line-height: 1.05; }
+/* payment */
+.pay { background: #f3ece2; color: #1a1916; padding: 10rem 3rem; }
+.pay h2 { font-size: 6.4rem; line-height: .95; }
+.pay-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 4rem; }
+.pay-card { background: #fff; border: 1px solid #e4d9c6; border-radius: .3rem; padding: 2.4rem; }
+.pay-name { font-size: 4rem; color: #8a6a3a; margin-bottom: 1.4rem; }
+.pay-row { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 1rem 0; border-top: 1px solid #ece3d4; }
+.pay-row span { font-size: .62rem; letter-spacing: .22em; text-transform: uppercase; }
+.pay-row span em { display: block; font-style: normal; letter-spacing: .05em; text-transform: none; font-size: .78rem; color: #8a8378; margin-top: .3rem; }
+.pay-row b { font-family: var(--serif); font-weight: 400; font-size: 2.4rem; }
+/* developer */
+.dev-sec { background: #22180f; color: #f3ece2; padding: 10rem 3rem; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: end; }
+.dev-sec h2 { font-size: 6.4rem; line-height: .95; }
+.dev-stats { display: flex; gap: 3rem; margin-top: 3rem; }
+.dev-stats b { display: block; font-family: var(--serif); font-weight: 400; font-size: 3.4rem; color: var(--gold-2); font-style: italic; }
+.dev-stats span { font-size: .56rem; letter-spacing: .26em; text-transform: uppercase; opacity: .7; }
+.dev-list { list-style: none; border-top: 1px solid rgba(255,255,255,.15); }
+.dev-list li { display: grid; grid-template-columns: 1.2fr 1fr 1.4fr; gap: 1rem; align-items: baseline; padding: 1.4rem 0; border-bottom: 1px solid rgba(255,255,255,.15); }
+.dev-list b { font-size: 2rem; }
+.dev-list span, .dev-list em { font-size: .6rem; letter-spacing: .22em; text-transform: uppercase; font-style: normal; opacity: .75; }
+.dev-list li:last-child b { color: var(--gold-2); font-style: italic; }
+@media (max-width: 900px) {
+  .tier-view { grid-template-columns: 1fr; overflow-y: auto; }
+  .tier-view .tv-main { max-height: none; overflow: visible; grid-template-columns: 1fr 1fr; }
+  .tier-view .fv-num { font-size: 2.8rem; }
+  .tour .player .plimg { inset: 18% 4% 22%; width: 92%; height: 60%; }
+  .tour .player .lbl { font-size: 1.5rem; }
+  .pay, .dev-sec { padding: 6rem 1.3rem; } .pay h2, .dev-sec h2 { font-size: 3.6rem; }
+  .pay-grid, .dev-sec { grid-template-columns: 1fr; } .pay-name { font-size: 3rem; }
+  .dev-list li { grid-template-columns: 1fr; gap: .3rem; }
+}
+@media (max-width: 900px) {
+  .tour > h3 { color: #2a1e17; text-shadow: none; font-size: 2.2rem; }
+  .tour > .eyebrow { color: #8a6a3a; }
+  .finale .endcard h3 { font-size: 2rem; }
+  .finale .endcard .dev b { font-size: 1.2rem; }
+  .dev-stats { gap: 1.6rem; } .dev-stats b { font-size: 2.4rem; }
 }
