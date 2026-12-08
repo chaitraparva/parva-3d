@@ -4,7 +4,7 @@ import { RectAreaLightUniformsLib } from "three/examples/jsm/lights/RectAreaLigh
 import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer.js";
 import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPass.js";
 import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
-import { N8AOPass } from "n8ao";
+import { N8AOPass } from "../../vendor/N8AO.js";
 import gsap from "gsap";
 import { buildWalk, levelsOf, walkMaterials } from "./buildWalk.js";
 import { progress, quality } from "./walkAssets.js";
