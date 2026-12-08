@@ -1047,3 +1047,8 @@ html, body { overflow-x: clip; }
   .walk-stick i { position: absolute; left: 50%; top: 50%; width: 3rem; height: 3rem; margin: -1.5rem 0 0 -1.5rem; border-radius: 50%; background: rgba(243,236,226,.85); transform: translate(var(--jx, 0px), var(--jy, 0px)); }
 }
 .unit-modal .pill.gold { background: #c8a46a; color: #1a140f; border-color: #c8a46a; }
+.walk-actions { display: flex; gap: .5rem; align-items: center; }
+.walk-load { position: absolute; inset: 0; z-index: 3; display: grid; place-content: center; justify-items: center; gap: .9rem; background: radial-gradient(circle at 50% 45%, rgba(28,22,16,.78), rgba(10,8,6,.92)); color: #f3ece2; pointer-events: none; }
+.walk-load span { font-size: .62rem; letter-spacing: .32em; text-transform: uppercase; opacity: .8; }
+.walk-load i { width: min(16rem, 60vw); height: 1px; background: linear-gradient(90deg, #c8a46a var(--p), rgba(255,255,255,.18) var(--p)); }
+.walk-load b { font: 400 1.4rem/1 "Bodoni Moda", serif; color: #c8a46a; }
