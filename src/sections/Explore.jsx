@@ -1,8 +1,11 @@
 import { useRef, useState, useEffect, lazy, Suspense } from "react";
+import { createPortal } from "react-dom";
 import { gsap, lockScroll } from "../lib/smooth.js";
 import Img from "../components/Img.jsx";
 import { PLANS, TIERS } from "../data/content.js";
 const Home3D = lazy(() => import("../components/home3d/Home3D.jsx"));
+const Walk3D = lazy(() => import("../components/home3d/Walk3D.jsx"));
+import { WALK } from "../data/walkplans.js";
 
 // Full-screen tier view: one tier of the tower — its homes (real plans) or its amenity world.
 // Up / down walks through the tower tier by tier.
@@ -94,13 +97,15 @@ export function TierView({ tier, setTierId, onPick, unit }) {
 export function UnitModal({ unit, onClose }) {
   const el = useRef(null);
   const [is3d, set3d] = useState(false);
+  const [walk, setWalk] = useState(false);
   const plan = unit ? PLANS[unit.plan] : null;
+  const wp = plan ? WALK[plan.key] : null;
   const tier = unit ? TIERS.find((t) => t.id === unit.tier) : null;
 
   useEffect(() => {
     const m = el.current;
     if (unit) {
-      set3d(false);
+      set3d(false); setWalk(false);
       gsap.set(m, { visibility: "visible" });
       gsap.fromTo(m, { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power2.out" });
       gsap.from(m.querySelectorAll(".side > *"), { opacity: 0, y: 24, stagger: 0.06, duration: 0.9, ease: "power3.out", delay: 0.2 });
@@ -116,9 +121,9 @@ export function UnitModal({ unit, onClose }) {
   }, [is3d, unit]);
 
   useEffect(() => {
-    const k = (e) => unit && e.key === "Escape" && onClose();
+    const k = (e) => unit && !walk && e.key === "Escape" && onClose();
     addEventListener("keydown", k); return () => removeEventListener("keydown", k);
-  }, [unit, onClose]);
+  }, [unit, onClose, walk]);
 
   return (
     <div className="unit-modal" ref={el} role="dialog" aria-modal="true" data-lenis-prevent>
@@ -129,10 +134,15 @@ export function UnitModal({ unit, onClose }) {
         <div className="type">{plan?.type}{tier ? ` · ${tier.name}` : ""}</div>
         <div className="specs">{plan?.specs.map(([a, b]) => <div key={a}><span>{a}</span><span>{b}</span></div>)}</div>
         <div className="actions">
-          <button className="pill" onClick={() => set3d((v) => !v)}>{is3d ? "View floor plan" : "Walk through in 3D"} <span>↻</span></button>
+          {wp && <button className="pill gold" onClick={() => setWalk(true)}>Walk inside in 3D <span>→</span></button>}
+          <button className="pill" onClick={() => set3d((v) => !v)}>{is3d ? "View floor plan" : "3D overview"} <span>↻</span></button>
           <a className="pill" href="#contact" onClick={onClose}>Enquire <span>→</span></a>
         </div>
       </div>
+      {walk && wp && createPortal(
+        <Suspense fallback={<div className="walk"><div className="h3d-loading">Building your home…</div></div>}>
+          <Walk3D plan={wp} img={plan.img} title={`${plan.title} · ${plan.type}`} onClose={() => setWalk(false)} />
+        </Suspense>, document.body)}
       <div className="stage">
         {plan && is3d && (
           <div className="view3d">

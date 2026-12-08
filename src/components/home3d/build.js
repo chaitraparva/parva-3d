@@ -62,7 +62,7 @@ function rugTex(c1, c2) {
 }
 
 /* ---------------- materials ---------------- */
-function makeMaterials() {
+export function makeMaterials() {
   const M = (o) => new THREE.MeshStandardMaterial(o);
   return {
     oak: M({ map: planks("#c49b6e", "#b48a5c", "#d2ab80"), roughness: 0.55 }),
@@ -127,7 +127,7 @@ function plant(g, M, x, z, s = 1) {
 
 /* ---------------- furniture sets (in a room-local frame: width along X) ---------------- */
 // Each builder gets a group positioned at room centre, rotated so "w" is the long side.
-const F = {
+export const F = {
   bed(g, M, w, d) {
     const bw = Math.min(1.9, w * 0.55), bl = Math.min(2.1, d * 0.75), zb = -d / 2 + bl / 2 + 0.12;
     box(g, bw + 0.1, 0.32, bl, M.walnut, 0, 0, zb);
@@ -244,6 +244,15 @@ const F = {
     }
     box(g, 1.8, 0.4, 0.6, M.lightWood, 0, 0, d / 2 - 0.6);
   },
+  powder(g, M, w, d) {
+    box(g, 0.4, 0.42, 0.62, M.ceramic, -w / 2 + 0.45, 0, -d / 2 + 0.36);
+    box(g, 0.42, 0.45, 0.18, M.ceramic, -w / 2 + 0.45, 0.42, -d / 2 + 0.1);
+    box(g, Math.min(0.9, w * 0.45), 0.08, 0.45, M.stoneTop, w / 2 - 0.55, 0.82, -d / 2 + 0.26);
+    box(g, Math.min(0.8, w * 0.4), 0.6, 0.03, M.mirror, w / 2 - 0.55, 1.05, -d / 2 + 0.03);
+  },
+  hall(g, M, w, d) {
+    if (w > 1.6 && d > 1.2) { box(g, Math.min(1.2, w * 0.4), 0.8, 0.35, M.walnut, 0, 0, -d / 2 + 0.2); cyl(g, 0.1, 0.08, 0.3, M.ceramic, 0.2, 0.8, -d / 2 + 0.2); }
+  },
   pool(g, M, w, d) {
     const p = new THREE.Mesh(new THREE.BoxGeometry(w - 0.3, 0.1, d - 0.3), M.poolTile);
     p.position.set(0, -0.1, 0); p.receiveShadow = true; g.add(p);
@@ -254,7 +263,8 @@ const F = {
   },
 };
 
-function kindOf(l) {
+export { box, cyl, sphere, plant };
+export function kindOf(l) {
   if (/Infinity pool/.test(l)) return "pool";
   if (/Jacuzzi/.test(l)) return "jacuzzi";
   if (/garden/i.test(l)) return "garden";
@@ -265,7 +275,9 @@ function kindOf(l) {
   if (/Living|living|salon|Family/.test(l)) return "living";
   if (/Kitchen/.test(l)) return "kitchen";
   if (/bed|Bed|suite|Suite|Maid/.test(l)) return "bed";
-  if (/Bath|bath|Spa|Powder/.test(l)) return "bath";
+  if (/Powder|Toilet|WC/.test(l)) return "powder";
+  if (/Bath|bath|Spa/.test(l)) return "bath";
+  if (/Foyer|Hall|Corridor|Lobby|Entrance|Passage|Stair/.test(l)) return "hall";
   if (/Study|Library/.test(l)) return "study";
   return "closet";
 }

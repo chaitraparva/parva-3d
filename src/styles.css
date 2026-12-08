@@ -1012,3 +1012,38 @@ html, body { overflow-x: clip; }
   .finale .endcard .dev b { font-size: 1.2rem; }
   .dev-stats { gap: 1.6rem; } .dev-stats b { font-size: 2.4rem; }
 }
+/* =================== First-person walk-through =================== */
+.walk { position: fixed; inset: 0; z-index: 400; background: #1a140f; color: #f3ece2; }
+.walk-gl { position: absolute; inset: 0; }
+.walk-gl canvas { display: block; width: 100%; height: 100%; cursor: grab; }
+.walk-gl canvas:active { cursor: grabbing; }
+.walk-top { position: absolute; top: 1.2rem; left: 1.4rem; right: 1.4rem; display: flex; justify-content: space-between; align-items: flex-start; pointer-events: none; }
+.walk-top > * { pointer-events: auto; }
+.walk-title { display: flex; flex-direction: column; gap: .35rem; background: rgba(20,15,11,.55); backdrop-filter: blur(10px); padding: .8rem 1.2rem; border-radius: .4rem; }
+.walk-title span { font-size: .56rem; letter-spacing: .28em; text-transform: uppercase; opacity: .7; }
+.walk-title b { font-family: var(--serif); font-weight: 400; font-size: 1.8rem; line-height: 1; }
+.walk .pill { background: rgba(20,15,11,.55); backdrop-filter: blur(10px); color: #f3ece2; border-color: rgba(255,255,255,.35); }
+.walk-map { position: absolute; right: 1.4rem; top: 5.2rem; width: min(17rem, 30vw); max-height: 46vh; background: #fff; border-radius: .4rem; overflow: hidden; box-shadow: 0 1rem 3rem rgba(0,0,0,.45); }
+.walk-map-in { position: relative; width: 100%; height: 100%; overflow: hidden; }
+.walk-map img { position: absolute; width: calc(2000 / var(--bw) * 100%); left: calc(-1 * var(--x0) / var(--bw) * 100%); top: calc(-1 * var(--y0) / var(--bh) * 100%); max-width: none; }
+.walk-me { position: absolute; left: calc((var(--mx) - var(--x0)) / var(--bw) * 100%); top: calc((var(--my) - var(--y0)) / var(--bh) * 100%); width: 0; height: 0; }
+.walk-me::before { content: ""; position: absolute; left: -7px; top: -7px; width: 14px; height: 14px; border-radius: 50%; background: #c8a46a; border: 2px solid #fff; box-shadow: 0 0 0 4px rgba(200,164,106,.35); }
+.walk-me::after { content: ""; position: absolute; left: -16px; top: -34px; width: 32px; height: 30px; background: linear-gradient(to top, rgba(200,164,106,.65), rgba(200,164,106,0)); clip-path: polygon(50% 100%, 0 0, 100% 0); transform-origin: 50% 34px; transform: rotate(var(--mr)); }
+.walk-rooms { position: absolute; left: 1.4rem; bottom: 1.4rem; right: 20rem; display: flex; flex-wrap: wrap; gap: .45rem; }
+.walk-rooms button { font-size: .56rem; letter-spacing: .2em; text-transform: uppercase; color: #f3ece2; background: rgba(20,15,11,.5); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,.25); border-radius: 99rem; padding: .55rem .9rem; transition: background .3s, color .3s; }
+.walk-rooms button:hover, .walk-rooms button.on { background: #c8a46a; color: #1a140f; border-color: #c8a46a; }
+.walk-rooms button.lvl { background: #c8a46a; color: #1a140f; border-color: #c8a46a; font-weight: 600; }
+.walk-hint { position: absolute; right: 1.4rem; bottom: 1.6rem; font-size: .55rem; letter-spacing: .22em; text-transform: uppercase; opacity: .75; text-align: right; max-width: 18rem; pointer-events: none; }
+.walk-hint .m { display: none; }
+.walk-stick { display: none; }
+@media (hover: none), (max-width: 900px) {
+  .walk-title b { font-size: 1.3rem; }
+  .walk-map { top: auto; bottom: 9.5rem; right: 1rem; width: 9.5rem; }
+  .walk-rooms { left: 0; right: 0; bottom: auto; top: 5.6rem; flex-wrap: nowrap; overflow-x: auto; padding: 0 1rem; scrollbar-width: none; }
+  .walk-rooms button { flex: 0 0 auto; }
+  .walk-hint { left: 1rem; right: 1rem; text-align: center; bottom: .6rem; max-width: none; }
+  .walk-hint .d { display: none; } .walk-hint .m { display: inline; }
+  .walk-stick { display: block; position: absolute; left: 1.4rem; bottom: 2.4rem; width: 7.5rem; height: 7.5rem; border-radius: 50%; background: rgba(20,15,11,.35); border: 1px solid rgba(255,255,255,.35); backdrop-filter: blur(6px); touch-action: none; }
+  .walk-stick i { position: absolute; left: 50%; top: 50%; width: 3rem; height: 3rem; margin: -1.5rem 0 0 -1.5rem; border-radius: 50%; background: rgba(243,236,226,.85); transform: translate(var(--jx, 0px), var(--jy, 0px)); }
+}
+.unit-modal .pill.gold { background: #c8a46a; color: #1a140f; border-color: #c8a46a; }
